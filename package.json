@@ -1,0 +1,49 @@
+{
+  "name": "mailpit-app",
+  "version": "1.0.0",
+  "description": "Desktop application for Mailpit email testing service",
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder"
+  },
+  "keywords": [
+    "mailpit",
+    "email",
+    "testing",
+    "smtp"
+  ],
+  "author": "Athul-Suresh",
+  "license": "ISC",
+  "devDependencies": {
+    "electron": "^40.7.0",
+    "electron-builder": "^26.8.1"
+  },
+  "build": {
+    "appId": "com.mailpit.desktop",
+    "productName": "Mailpit Desktop",
+    "icon": "assets/icon.ico",
+    "extraResources": [
+      {
+        "from": "mailpit",
+        "to": "mailpit",
+        "filter": [
+          "**/*"
+        ]
+      }
+    ],
+    "win": {
+      "icon": "assets/icon.ico",
+      "target": "nsis"
+    },
+    "nsis": {
+      "oneClick": false,
+      "allowToChangeInstallationDirectory": true,
+      "createDesktopShortcut": true,
+      "createStartMenuShortcut": true,
+      "installerIcon": "assets/icon.ico",
+      "uninstallerIcon": "assets/icon.ico",
+      "installerHeaderIcon": "assets/icon.ico"
+    }
+  }
+}

@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Mailpit</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <!-- Toolbar -->
+    <div class="toolbar">
+      <div class="brand">
+        <div class="brand-icon">✉</div>
+        <span class="brand-name">Mailpit</span>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="status-group">
+        <div class="status-dot" id="statusDot"></div>
+        <span class="status-label" id="statusLabel">Initializing...</span>
+      </div>
+
+      <div class="port-badges" id="portBadges" style="display: none">
+        <div class="port-badge">
+          <span class="port-label">SMTP</span>
+          <span>1025</span>
+        </div>
+        <div class="port-badge">
+          <span class="port-label">HTTP</span>
+          <span>8025</span>
+        </div>
+      </div>
+
+      <div class="controls">
+        <button class="btn btn-start" id="btnStart" disabled>▶ Start</button>
+        <button class="btn btn-stop" id="btnStop" disabled>■ Stop</button>
+      </div>
+    </div>
+
+    <!-- Webview Container -->
+    <div class="webview-container">
+      <!-- Splash screen shown while Mailpit boots -->
+      <div class="splash" id="splash">
+        <div class="splash-icon">✉</div>
+        <div class="splash-title">Mailpit</div>
+        <div class="splash-subtitle" id="splashSubtitle">
+          Starting email testing service...
+        </div>
+        <div class="spinner" id="splashSpinner"></div>
+      </div>
+
+      <webview
+        id="mailpitView"
+        src="about:blank"
+        style="visibility: hidden"
+      ></webview>
+    </div>
+
+    <script src="renderer.js"></script>
+  </body>
+</html>
